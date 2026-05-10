@@ -1,9 +1,10 @@
-create database ss6;
-use ss6;
-
-SELECT c.* FROM Courses c
-WHERE NOT EXISTS (
-    SELECT 1 
-    FROM Enrollments e 
-    WHERE e.course_id = c.id
-);
+SELECT 
+    hotel_id,
+    COUNT(*) AS completed_bookings,
+    AVG(total_price) AS avg_revenue
+FROM Bookings
+WHERE status = 'COMPLETED'
+GROUP BY hotel_id
+HAVING 
+    COUNT(*) >= 50
+    AND AVG(total_price) > 3000000;
